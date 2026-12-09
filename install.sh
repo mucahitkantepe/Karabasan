@@ -10,7 +10,7 @@ xattr -cr /Applications/Karabasan.app
 
 # Allow current user to toggle pmset sleep without a password
 echo "Setting up passwordless sleep toggle for $(whoami) (requires sudo)..."
-echo "$(whoami) ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1" | sudo tee /etc/sudoers.d/karabasan > /dev/null
+echo "$(whoami) ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1, /usr/bin/pmset -b lowpowermode 0, /usr/bin/pmset -b lowpowermode 1" | sudo tee /etc/sudoers.d/karabasan > /dev/null
 sudo chmod 0440 /etc/sudoers.d/karabasan
 
 echo "Done. Opening Karabasan..."
